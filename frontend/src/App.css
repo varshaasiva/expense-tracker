@@ -1,0 +1,377 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+
+
+.app-container {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgb(254, 251, 255);
+  padding: 20px 30px;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 15px
+    rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 8px;
+
+  background: #4f46e5;
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 12px
+    rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  margin-bottom: 8px;
+}
+
+
+/* =========================
+   TOTAL CARD
+========================= */
+
+.total-card {
+  background: rgb(249, 248, 248);
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  margin-bottom: 30px;
+
+  box-shadow:
+    0 4px 15px
+    rgba(0, 0, 0, 0.08);
+}
+
+.total-card h3 {
+  color: #666;
+
+  margin-bottom: 10px;
+}
+
+.total-card h1 {
+  font-size: 36px;
+
+  color: #4f46e5;
+}
+
+
+/* =========================
+   ADD EXPENSE CARD
+========================= */
+
+.expense-form-card {
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  margin-bottom: 30px;
+
+  box-shadow:
+    0 4px 15px
+    rgba(0, 0, 0, 0.08);
+}
+
+.expense-form-card h2 {
+  margin-bottom: 20px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.expense-form {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr auto;
+
+  gap: 15px;
+}
+
+input {
+  width: 100%;
+
+  padding: 12px 15px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+
+  outline: none;
+}
+
+input:focus {
+  border-color: #4f46e5;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(79, 70, 229, 0.1);
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+  margin-top: 15px;
+
+  color: #16a34a;
+
+  font-weight: bold;
+}
+
+
+/* =========================
+   EXPENSE LIST
+========================= */
+
+.expenses-card {
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 15px
+    rgba(0, 0, 0, 0.08);
+}
+
+.expenses-card h2 {
+  margin-bottom: 20px;
+}
+
+
+/* =========================
+   EXPENSE ITEM
+========================= */
+
+.expense-item {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px;
+
+  border-bottom: 1px solid #eee;
+}
+
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.expense-title {
+  font-weight: bold;
+
+  font-size: 17px;
+}
+
+.expense-category {
+  color: #777;
+
+  font-size: 14px;
+
+  margin-top: 5px;
+}
+
+.expense-amount {
+  font-size: 18px;
+
+  font-weight: bold;
+
+  color: #dc2626;
+}
+
+
+/* =========================
+   LOGIN / REGISTER
+========================= */
+
+.auth-container {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: #f4f6f9;
+}
+
+.auth-card {
+  width: 400px;
+
+  background: white;
+
+  padding: 40px;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 25px
+    rgba(0, 0, 0, 0.1);
+}
+
+.auth-card h1 {
+  text-align: center;
+
+  margin-bottom: 10px;
+}
+
+.auth-card h2 {
+  text-align: center;
+
+  margin-bottom: 25px;
+}
+
+.auth-card input {
+  margin-bottom: 15px;
+}
+
+.auth-card button {
+  width: 100%;
+
+  margin-top: 10px;
+}
+
+.auth-card p {
+  text-align: center;
+
+  margin-top: 20px;
+
+  color: #666;
+}
+
+.auth-card .link-button {
+  background: none;
+
+  color: #4f46e5;
+
+  padding: 0;
+
+  margin-top: 10px;
+
+  box-shadow: none;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .app-container {
+    padding: 15px;
+  }
+
+  .header {
+    padding: 15px;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    align-items: stretch;
+  }
+
+  .expense-form {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-item {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .auth-card {
+    width: 90%;
+
+    padding: 25px;
+  }
+
+}

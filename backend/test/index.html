@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Expense Tracker Test</title>
+</head>
+
+<body>
+
+    <h1>Expense Tracker</h1>
+
+    <!-- REGISTER -->
+
+    <h2>Register User</h2>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter Name"
+    >
+
+    <br><br>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter Email"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter Password"
+    >
+
+    <br><br>
+
+    <button onclick="registerUser()">
+        Register
+    </button>
+
+
+    <hr>
+
+
+    <!-- LOGIN -->
+
+    <h2>Login User</h2>
+
+    <input
+        type="email"
+        id="loginEmail"
+        placeholder="Enter Email"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter Password"
+    >
+
+    <br><br>
+
+    <button onclick="loginUser()">
+        Login
+    </button>
+
+
+    <hr>
+
+
+    <!-- ADD EXPENSE -->
+
+    <h2>Add Expense</h2>
+
+    <input
+        type="text"
+        id="expenseTitle"
+        placeholder="Expense Title"
+    >
+
+    <br><br>
+
+    <input
+        type="number"
+        id="expenseAmount"
+        placeholder="Amount"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        id="expenseCategory"
+        placeholder="Category"
+    >
+
+    <br><br>
+
+    <button onclick="addExpense()">
+        Add Expense
+    </button>
+
+
+    <hr>
+
+
+    <!-- GET EXPENSES -->
+
+    <h2>Get All Expenses</h2>
+
+    <button onclick="getExpenses()">
+        Get Expenses
+    </button>
+
+
+    <hr>
+
+
+    <!-- RESULT -->
+
+    <h2>Result</h2>
+
+    <pre id="result"></pre>
+
+
+    <!-- JAVASCRIPT START -->
+
+    <script>
+
+        // ==============================
+        // REGISTER
+        // ==============================
+
+        async function registerUser() {
+
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const password =
+                document.getElementById("password").value;
+
+
+            const response = await fetch(
+                "http://localhost:5000/api/auth/register",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            document.getElementById(
+                "result"
+            ).textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+        }
+
+
+        // ==============================
+        // LOGIN
+        // ==============================
+
+        async function loginUser() {
+
+            const email =
+                document.getElementById(
+                    "loginEmail"
+                ).value;
+
+            const password =
+                document.getElementById(
+                    "loginPassword"
+                ).value;
+
+
+            const response = await fetch(
+                "http://localhost:5000/api/auth/login",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            // Save JWT token
+
+            if (data.token) {
+
+                localStorage.setItem(
+                    "token",
+                    data.token
+                );
+
+            }
+
+
+            document.getElementById(
+                "result"
+            ).textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+        }
+
+
+        // ==============================
+        // ADD EXPENSE
+        // ==============================
+
+        async function addExpense() {
+
+            const token =
+                localStorage.getItem(
+                    "token"
+                );
+
+
+            const title =
+                document.getElementById(
+                    "expenseTitle"
+                ).value;
+
+            const amount =
+                document.getElementById(
+                    "expenseAmount"
+                ).value;
+
+            const category =
+                document.getElementById(
+                    "expenseCategory"
+                ).value;
+
+
+            const response = await fetch(
+                "http://localhost:5000/api/expenses",
+                {
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Authorization":
+                            `Bearer ${token}`
+
+                    },
+
+                    body: JSON.stringify({
+
+                        title: title,
+
+                        amount: amount,
+
+                        category: category
+
+                    })
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            document.getElementById(
+                "result"
+            ).textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+        }
+
+
+        // ==============================
+        // GET ALL EXPENSES
+        // ==============================
+
+        async function getExpenses() {
+
+            const token =
+                localStorage.getItem(
+                    "token"
+                );
+
+
+            const response = await fetch(
+                "http://localhost:5000/api/expenses",
+                {
+                    method: "GET",
+
+                    headers: {
+
+                        "Authorization":
+                            `Bearer ${token}`
+
+                    }
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            document.getElementById(
+                "result"
+            ).textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
